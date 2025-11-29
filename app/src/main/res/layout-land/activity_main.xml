@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+
+
+    >
+    <!-- ========================================================================================== -->
+    <!-- ========= GuideLine Vertical Start   ========= -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_vertical_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05"
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_vertical_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95"
+
+        />
+
+    <!-- ========= GuideLine Vertical End   ========= -->
+
+    <!-- ======================================================================================== -->
+
+    <!-- ========= GuideLine Horizontal Start   ========= -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_imageslider_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.35"
+        />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_background_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.66"
+        />
+
+    <!-- ========= GuideLine Horizontal Start   ========= -->
+
+    <!-- ======================================================================================== -->
+
+
+
+
+    <LinearLayout
+        android:id="@+id/lay_image"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_imageslider_end"
+
+
+        >
+
+        <com.denzcoskun.imageslider.ImageSlider
+            android:id="@+id/imageslider"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:iss_auto_cycle="true"
+            app:iss_period="1000"
+            app:iss_delay="1000"
+            app:iss_text_align="CENTER"
+            app:iss_error_image="@drawable/gojol"
+            app:iss_placeholder="@drawable/image_placeholder"
+            app:iss_text_color="#E91E63"
+            app:iss_title_background="@drawable/titile_background"
+            app:iss_selected_dot="@drawable/active_dot_background"
+            app:iss_unselected_dot="@drawable/inactive_dot_background"
+
+            />
+
+
+    </LinearLayout>
+
+
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rela_back"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/background2"
+        app:layout_constraintTop_toTopOf="@+id/gl_imageslider_end"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_background_end"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+
+        >
+
+
+        <!-- ========= GuideLine Vertical Start   ========= -->
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_vertical_back_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.05"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_vertical_back_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.95"
+
+            />
+
+        <!-- ========= GuideLine Vertical End   ========= -->
+
+        <!-- ======================================================================================== -->
+
+
+        <!-- ========= GuideLine Horizontal Start   ========= -->
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_imageslider_back_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.1"
+            />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_imageslider_back_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.45"
+            />
+
+        <!-- ========= GuideLine Horizontal End   ========= -->
+
+
+        <!-- ======================================================================================== -->
+
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="@+id/gl_vertical_back_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_vertical_back_end"
+            app:layout_constraintTop_toTopOf="@+id/gl_imageslider_back_start"
+            app:layout_constraintBottom_toBottomOf="@id/gl_imageslider_back_end"
+            android:text="Islamic Ghazal"
+            android:textColor="#03A9F4"
+            android:textStyle="bold"
+            android:textSize="30sp"
+            android:gravity="center_horizontal"
+
+
+            />
+
+
+
+
+
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    <GridView
+        android:id="@+id/gridview"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:numColumns="2"
+        app:layout_constraintTop_toBottomOf="@+id/rela_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/gl_vertical_start"
+        app:layout_constraintEnd_toEndOf="@+id/gl_vertical_end"
+        android:layout_marginBottom="30dp"
+        android:columnWidth="5dp"
+        android:layout_marginTop="-40dp"
+        android:listSelector="@android:color/transparent"
+
+
+
+
+
+
+        />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".GhazalActivity"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        >
+
+
+
+    <!-- ======= Horizontal GuideLine Start ==============  -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_horizontal_imageslider_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.25"
+
+        />
+
+    <!-- ======= Horizontal GuideLine End ==============  -->
+
+    <!-- ======= <<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>> ==============  -->
+
+    <!-- ======= Vertical GuideLine Start ==============  -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_vertical_ghazal_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05"
+
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_vertical_ghazal_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95"
+
+        />
+
+
+    <!-- ======= Vertical GuideLine End ==============  -->
+
+    <!-- =======<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<==============================>>>>>>>>>>>>>>>>>>>>>>>>>>>==============  -->
+
+    <!-- ================= LinearLayout imageSlider setup Start ================ -->
+
+     <LinearLayout
+         android:id="@+id/lay_imageslider"
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+         app:layout_constraintStart_toStartOf="parent"
+         app:layout_constraintEnd_toEndOf="parent"
+         app:layout_constraintTop_toTopOf="parent"
+         app:layout_constraintBottom_toBottomOf="@+id/gl_horizontal_imageslider_end"
+         android:orientation="vertical"
+
+         >
+
+
+         <com.denzcoskun.imageslider.ImageSlider
+             android:id="@+id/imageslider_ghazal"
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+             app:iss_auto_cycle="true"
+             app:iss_period="1000"
+             app:iss_delay="1000"
+             app:iss_text_align="CENTER"
+             app:iss_error_image="@drawable/gojol"
+             app:iss_placeholder="@drawable/image_placeholder"
+             app:iss_text_color="#E91E63"
+             app:iss_title_background="@drawable/titile_background"
+             app:iss_selected_dot="@drawable/active_dot_background"
+             app:iss_unselected_dot="@drawable/inactive_dot_background"
+
+             />
+
+
+
+     </LinearLayout>
+
+    <!-- ================= LinearLayout imageSlider setup End ================ -->
+
+<!-- =======<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<==============================>>>>>>>>>>>>>>>>>>>>>>>>>>>==============  -->
+
+    <!-- ======================================== ListView Start ===================================== -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="@+id/gl_horizontal_imageslider_end"
+        app:layout_constraintStart_toStartOf="@+id/gl_vertical_ghazal_start"
+        app:layout_constraintEnd_toEndOf="@+id/gl_vertical_ghazal_end"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="30dp"
+
+        >
+
+        <ListView
+            android:id="@+id/list_item"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:listSelector="@android:color/transparent"
+            android:background="#1600BCD4"
+
+
+
+
+            />
+
+
+    </LinearLayout>
+
+<!-- ======================================== ListView Start ===================================== -->
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
